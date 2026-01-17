@@ -10,6 +10,7 @@
 	import TimeControls from '$lib/components/ui/TimeControls.svelte';
 	import Spectrogram from '$lib/components/ui/Spectrogram.svelte';
 	import SystemLog from '$lib/components/ui/SystemLog.svelte';
+	import Terminal from '$lib/components/ui/Terminal.svelte';
 </script>
 
 <svelte:head>
@@ -71,3 +72,14 @@
 		</button>
 	{/each}
 </div>
+
+<Terminal />
+
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === '1') gameStore.setViewMode('STANDARD');
+		if (e.key === '2') gameStore.setViewMode('THERMAL');
+		if (e.key === '3') gameStore.setViewMode('DEBUG');
+		if (e.key === 'Escape') gameStore.clear();
+	}}
+/>

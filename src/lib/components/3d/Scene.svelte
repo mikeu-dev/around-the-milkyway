@@ -1,6 +1,7 @@
 <script>
 	import { T, useFrame } from '@threlte/core';
 	import { OrbitControls, Stars, Float } from '@threlte/extras';
+	import * as THREE from 'three';
 	import { gameStore } from '$lib/store.svelte';
 
 	// Rotation state
@@ -87,21 +88,57 @@
 <!-- Earth Representation (Wireframe) -->
 <T.Group rotation.y={rotation}>
 	<T.Mesh>
-		<T.SphereGeometry args={[1.5, 32, 32]} />
-		<T.MeshStandardMaterial
-			color={gameStore.viewMode === 'THERMAL'
-				? '#ff0000'
-				: gameStore.viewMode === 'DEBUG'
-					? '#00ff00'
-					: '#3b82f6'}
-			wireframe
+		<T.SphereGeometry args={[1.5, 64, 64]} />
+		<!-- Custom Holographic Shader -->
+		<T.ShaderMaterial
 			transparent
-			opacity={0.3}
+			uniforms={{
+				time: { value: 0 },
+				color: {
+					value: new THREE.Color(
+						gameStore.viewMode === 'THERMAL'
+							? '#ff0000'
+							: gameStore.viewMode === 'DEBUG'
+								? '#00ff00'
+								: '#3b82f6'
+					)
+				}
+			}}
+			vertexShader={`
+                varying vec3 vNormal;
+                varying vec2 vUv;
+                void main() {
+                    vNormal = normalize(normalMatrix * normal);
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `}
+			fragmentShader={`
+                uniform vec3 color;
+                uniform float time;
+                varying vec3 vNormal;
+                varying vec2 vUv;
+
+                void main() {
+                    // Fresnel
+                    float viewDir = dot(vNormal, vec3(0.0, 0.0, 1.0));
+                    float fresnel = pow(1.0 - abs(viewDir), 2.0);
+
+                    // Scanlines
+                    float scanline = sin(vUv.y * 50.0 - time * 2.0) * 0.5 + 0.5;
+                    float scanbeam = smoothstep(0.4, 0.6, abs(fract(vUv.y * 3.0 - time * 0.5) - 0.5));
+
+                    // Combine
+                    float alpha = fresnel * 0.8 + scanline * 0.1 + scanbeam * 0.3;
+                    
+                    gl_FragColor = vec4(color, alpha * 0.6);
+                }
+            `}
 		/>
 	</T.Mesh>
 	<T.Mesh>
-		<T.SphereGeometry args={[1.4, 32, 32]} />
-		<T.MeshBasicMaterial color={gameStore.viewMode === 'THERMAL' ? '#4a0000' : '#000000'} />
+		<T.SphereGeometry args={[1.3, 32, 32]} />
+		<T.MeshBasicMaterial color="#000000" />
 	</T.Mesh>
 </T.Group>
 

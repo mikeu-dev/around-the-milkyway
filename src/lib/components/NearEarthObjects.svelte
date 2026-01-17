@@ -1,5 +1,5 @@
 <aside
-	class="flex h-full w-80 translate-x-0 flex-col border-l border-white/10 glass transition-all duration-500 ease-out lg:w-96"
+	class="hidden h-full w-80 translate-x-0 flex-col border-l border-white/10 glass transition-all duration-500 ease-out lg:w-96 xl:flex"
 >
 	<div class="border-b border-white/10 p-6">
 		<h3 class="flex items-center gap-2 text-lg font-bold">

@@ -10,7 +10,7 @@
 </script>
 
 <aside
-	class="flex h-full w-16 flex-col items-center gap-8 border-r border-white/10 py-6 glass lg:w-20"
+	class="hidden h-full w-16 flex-col items-center gap-8 border-r border-white/10 py-6 glass md:flex lg:w-20"
 >
 	<nav class="flex flex-col gap-6">
 		{#each links as link}

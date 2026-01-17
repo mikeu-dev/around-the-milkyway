@@ -19,21 +19,48 @@
 	</div>
 
 	<!-- Objects -->
-	<div class="absolute top-[20%] left-[30%] flex flex-col items-center">
-		<div class="size-2 rounded-full bg-warning shadow-[0_0_10px_#ffbf00]"></div>
-		<span class="mt-1 font-mono text-[10px] text-warning/80">OBJ-442</span>
+	<div
+		class="group absolute top-[20%] left-[30%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+	>
+		<div
+			class="size-2 rounded-full bg-warning shadow-[0_0_10px_#ffbf00] transition-shadow duration-300 group-hover:shadow-[0_0_20px_#ffbf00]"
+		></div>
+		<span
+			class="mt-1 font-mono text-[10px] text-warning/80 transition-colors group-hover:text-warning"
+			>OBJ-442</span
+		>
 	</div>
-	<div class="absolute right-[25%] bottom-[35%] flex flex-col items-center">
-		<div class="size-3 pulsing-red rounded-full bg-danger shadow-[0_0_15px_#ef4444]"></div>
-		<span class="mt-1 font-mono text-[10px] font-bold text-danger">2024-XB9</span>
+	<div
+		class="group absolute right-[25%] bottom-[35%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+	>
+		<div
+			class="size-3 pulsing-red rounded-full bg-danger shadow-[0_0_15px_#ef4444] transition-shadow duration-300 group-hover:shadow-[0_0_30px_#ef4444]"
+		></div>
+		<span
+			class="mt-1 font-mono text-[10px] font-bold text-danger transition-colors group-hover:text-red-400"
+			>2024-XB9</span
+		>
 	</div>
-	<div class="absolute top-[60%] left-[15%] flex flex-col items-center">
-		<div class="size-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]"></div>
-		<span class="mt-1 font-mono text-[10px] text-blue-400/80">NEO-901</span>
+	<div
+		class="group absolute top-[60%] left-[15%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+	>
+		<div
+			class="size-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)] transition-shadow duration-300 group-hover:shadow-[0_0_16px_rgba(96,165,250,1)]"
+		></div>
+		<span
+			class="mt-1 font-mono text-[10px] text-blue-400/80 transition-colors group-hover:text-blue-300"
+			>NEO-901</span
+		>
 	</div>
-	<div class="absolute top-[10%] right-[40%] flex flex-col items-center">
-		<div class="size-2 rounded-full bg-white/60"></div>
-		<span class="mt-1 font-mono text-[10px] text-white/40">AST-112</span>
+	<div
+		class="group absolute top-[10%] right-[40%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+	>
+		<div
+			class="size-2 rounded-full bg-white/60 transition-all group-hover:bg-white group-hover:shadow-[0_0_10px_white]"
+		></div>
+		<span class="mt-1 font-mono text-[10px] text-white/40 transition-colors group-hover:text-white"
+			>AST-112</span
+		>
 	</div>
 
 	<!-- Radar Sweep -->

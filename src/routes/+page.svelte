@@ -12,9 +12,9 @@
 	import SystemLog from '$lib/components/ui/SystemLog.svelte';
 	import Terminal from '$lib/components/ui/Terminal.svelte';
 	import BootScreen from '$lib/components/ui/BootScreen.svelte';
-    
-    /** @type {('STANDARD' | 'THERMAL' | 'DEBUG')[]} */
-    const modes = ['STANDARD', 'THERMAL', 'DEBUG'];
+
+	/** @type {('STANDARD' | 'THERMAL' | 'DEBUG')[]} */
+	const modes = ['STANDARD', 'THERMAL', 'DEBUG'];
 </script>
 
 <svelte:head>
@@ -61,7 +61,7 @@
 
 <!-- View Mode Switcher -->
 <div class="fixed top-24 right-8 z-50 flex flex-col gap-2">
-	{#each /** @type {('STANDARD' | 'THERMAL' | 'DEBUG')[]} */ (['STANDARD', 'THERMAL', 'DEBUG'] as mode}
+	{#each modes as mode}
 		<button
 			class="group flex w-32 items-center justify-between rounded-lg border border-white/10 px-4 py-2 text-left font-mono text-xs glass transition-all hover:bg-white/10 {gameStore.viewMode ===
 			mode

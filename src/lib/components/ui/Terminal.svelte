@@ -9,8 +9,10 @@
 		{ type: 'info', text: 'ATMOS (Around The Milky Way OS) v1.0.4' },
 		{ type: 'info', text: 'Type "help" for available commands.' }
 	]);
-	let inputRef;
-	let outputRef;
+	/** @type {HTMLInputElement | undefined} */
+	let inputRef = $state();
+	/** @type {HTMLDivElement | undefined} */
+	let outputRef = $state();
 
 	function toggle() {
 		isOpen = !isOpen;
@@ -19,6 +21,7 @@
 		}
 	}
 
+	/** @param {KeyboardEvent} e */
 	function handleKeydown(e) {
 		if (e.key === '`' || e.key === '~') {
 			e.preventDefault();
@@ -34,6 +37,7 @@
 		}
 	}
 
+	/** @param {string} cmd */
 	function execute(cmd) {
 		playClickSound();
 		const parts = cmd.trim().split(' ');

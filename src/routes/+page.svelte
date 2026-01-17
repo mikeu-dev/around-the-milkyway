@@ -11,6 +11,10 @@
 	import Spectrogram from '$lib/components/ui/Spectrogram.svelte';
 	import SystemLog from '$lib/components/ui/SystemLog.svelte';
 	import Terminal from '$lib/components/ui/Terminal.svelte';
+	import BootScreen from '$lib/components/ui/BootScreen.svelte';
+    
+    /** @type {('STANDARD' | 'THERMAL' | 'DEBUG')[]} */
+    const modes = ['STANDARD', 'THERMAL', 'DEBUG'];
 </script>
 
 <svelte:head>
@@ -19,6 +23,8 @@
 
 <div class="fixed inset-0 z-0 galaxy-bg opacity-40"></div>
 <div class="fixed inset-0 z-0 radar-grid"></div>
+
+<BootScreen />
 
 <!-- Modal -->
 <DetailModal />
@@ -55,7 +61,7 @@
 
 <!-- View Mode Switcher -->
 <div class="fixed top-24 right-8 z-50 flex flex-col gap-2">
-	{#each ['STANDARD', 'THERMAL', 'DEBUG'] as mode}
+	{#each /** @type {('STANDARD' | 'THERMAL' | 'DEBUG')[]} */ (['STANDARD', 'THERMAL', 'DEBUG'] as mode}
 		<button
 			class="group flex w-32 items-center justify-between rounded-lg border border-white/10 px-4 py-2 text-left font-mono text-xs glass transition-all hover:bg-white/10 {gameStore.viewMode ===
 			mode

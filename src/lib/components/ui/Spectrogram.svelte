@@ -1,10 +1,14 @@
 <script>
 	import { onMount } from 'svelte';
 
+	/** @type {HTMLCanvasElement} */
 	let canvas;
 
 	onMount(() => {
 		const ctx = canvas.getContext('2d');
+		if (!ctx) return;
+
+		/** @type {number} */
 		let frame;
 
 		const draw = () => {

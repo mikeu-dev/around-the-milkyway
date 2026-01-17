@@ -1,7 +1,9 @@
 <script>
 	import { onMount, tick } from 'svelte';
 
+	/** @type {{time: string, msg: string}[]} */
 	let logs = $state([]);
+	/** @type {HTMLDivElement} */
 	let container;
 
 	const messages = [

@@ -1,3 +1,63 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+@theme {
+	--font-display: 'Space Grotesk', sans-serif;
+	
+	--color-primary: #3713ec;
+	--color-warning: #ffbf00;
+	--color-danger: #ef4444;
+	--color-background-light: #f6f6f8;
+	--color-background-dark: #05040a;
+}
+
+/* Custom Utilities */
+@utility glass {
+	background: rgba(13, 11, 26, 0.7);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility radar-grid {
+	background-image:
+		radial-gradient(circle, rgba(55, 19, 236, 0.1) 1px, transparent 1px),
+		linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+	background-size:
+		100px 100px,
+		40px 40px,
+		40px 40px;
+}
+
+@utility radar-circle {
+	border: 1px solid rgba(55, 19, 236, 0.2);
+	border-radius: 50%;
+}
+
+@utility galaxy-bg {
+    background-image: radial-gradient(circle at center, rgba(55, 19, 236, 0.1) 0%, transparent 80%), url(https://lh3.googleusercontent.com/aida-public/AB6AXuD9OQu2MuCEJMmVio9e5ciJmQAd9nSd54DiHQcFTZf-qi-7r4e6_2SFsZTReRMqA0QTdZ39nbRS2i0gjlAPpbLO63zkzbwGhDs7vku0-S5cUSUULpE2VoVC5wl9qiE3H8viM1pNDIerpifJPhdE35stZ6APNOUEHKJ-_mVD-mSi6AmBhDtsOFXMjR744QSgTgnvnjRZAVKaZuHi6BTtox-pF61j5SSrpkyvCo1UNwsTPSoftd3bLelviIAqlwXhjUOqz9q940N1SkU);
+    background-size: cover;
+    background-position: center;
+}
+
+@utility pulsing-red {
+	animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+	0% {
+		box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+	}
+	70% {
+		box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+	}
+}
+
+body {
+    font-family: var(--font-display);
+    background-color: var(--color-background-dark);
+}

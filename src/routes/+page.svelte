@@ -1,4 +1,5 @@
 <script>
+	import { gameStore } from '$lib/store.svelte';
 	import TopBar from '$lib/components/TopBar.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import Sidebar from '$lib/components/Sidebar.svelte';
@@ -8,6 +9,7 @@
 	import DetailModal from '$lib/components/DetailModal.svelte';
 	import TimeControls from '$lib/components/ui/TimeControls.svelte';
 	import Spectrogram from '$lib/components/ui/Spectrogram.svelte';
+	import SystemLog from '$lib/components/ui/SystemLog.svelte';
 </script>
 
 <svelte:head>
@@ -44,3 +46,28 @@
 	<Spectrogram />
 </div>
 <TimeControls />
+
+<!-- System Log -->
+<div class="fixed right-[450px] bottom-6 z-50">
+	<SystemLog />
+</div>
+
+<!-- View Mode Switcher -->
+<div class="fixed top-24 right-8 z-50 flex flex-col gap-2">
+	{#each ['STANDARD', 'THERMAL', 'DEBUG'] as mode}
+		<button
+			class="group flex w-32 items-center justify-between rounded-lg border border-white/10 px-4 py-2 text-left font-mono text-xs glass transition-all hover:bg-white/10 {gameStore.viewMode ===
+			mode
+				? 'border-primary/50 bg-primary/20 text-primary'
+				: 'text-white/40'}"
+			onclick={() => gameStore.setViewMode(mode)}
+		>
+			<span>{mode}</span>
+			<span
+				class="size-1.5 rounded-full {gameStore.viewMode === mode
+					? 'animate-pulse bg-primary'
+					: 'bg-white/20 group-hover:bg-white'}"
+			></span>
+		</button>
+	{/each}
+</div>

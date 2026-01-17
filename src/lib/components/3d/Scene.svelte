@@ -4,16 +4,37 @@
 	import { gameStore } from '$lib/store.svelte';
 
 	// Rotation state
-	// Camera animation
+	let rotation = 0;
+
+	// Camera animation & Tracking
 	let cameraZ = 50;
+	let targetPosition = [0, 0, 0];
+	let isTracking = false;
 
 	useFrame((_, delta) => {
 		rotation += delta * 0.1;
 
 		// Simple fly-in
-		if (cameraZ > 12) {
+		if (cameraZ > 12 && !isTracking) {
 			cameraZ -= delta * 20;
 			if (cameraZ < 12) cameraZ = 12;
+		}
+
+		// Camera Tracking Lerp
+		if (gameStore.selectedObject) {
+			const obj = objects.find((o) => o.id === gameStore.selectedObject.name);
+			if (obj) {
+				targetPosition[0] += (obj.position[0] - targetPosition[0]) * delta * 2;
+				targetPosition[1] += (obj.position[1] - targetPosition[1]) * delta * 2;
+				targetPosition[2] += (obj.position[2] - targetPosition[2]) * delta * 2;
+				isTracking = true;
+			}
+		} else {
+			// Return to center
+			targetPosition[0] += (0 - targetPosition[0]) * delta * 2;
+			targetPosition[1] += (0 - targetPosition[1]) * delta * 2;
+			targetPosition[2] += (0 - targetPosition[2]) * delta * 2;
+			isTracking = false;
 		}
 	});
 
@@ -27,33 +48,60 @@
 	import { playHoverSound, playClickSound } from '$lib/utils/audio';
 </script>
 
-<T.PerspectiveCamera makeDefault position={[0, 8, cameraZ]} fov={45}>
+<T.PerspectiveCamera
+	makeDefault
+	position={[
+		targetPosition[0],
+		targetPosition[1] + 8,
+		targetPosition[2] + (isTracking ? 5 : cameraZ)
+	]}
+	fov={45}
+>
 	<OrbitControls
+		target={[targetPosition[0], targetPosition[1], targetPosition[2]]}
 		enableZoom={true}
 		enablePan={false}
-		autoRotate={true}
+		autoRotate={!isTracking}
 		autoRotateSpeed={0.5}
 		maxDistance={20}
-		minDistance={5}
+		minDistance={2}
 	/>
 </T.PerspectiveCamera>
 
-<T.AmbientLight intensity={0.2} />
+<T.AmbientLight
+	intensity={gameStore.viewMode === 'THERMAL' ? 0.5 : 0.2}
+	color={gameStore.viewMode === 'THERMAL' ? '#ff4000' : '#ffffff'}
+/>
 <T.DirectionalLight position={[10, 10, 5]} intensity={1.5} color="#ffffff" />
-<T.PointLight position={[-10, -10, -5]} intensity={0.5} color="#4ade80" />
+<T.PointLight
+	position={[-10, -10, -5]}
+	intensity={0.5}
+	color={gameStore.viewMode === 'DEBUG' ? '#00ff00' : '#4ade80'}
+/>
 
 <!-- Background Stars -->
-<Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+{#if gameStore.viewMode !== 'THERMAL'}
+	<Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+{/if}
 
 <!-- Earth Representation (Wireframe) -->
 <T.Group rotation.y={rotation}>
 	<T.Mesh>
 		<T.SphereGeometry args={[1.5, 32, 32]} />
-		<T.MeshStandardMaterial color="#3b82f6" wireframe transparent opacity={0.3} />
+		<T.MeshStandardMaterial
+			color={gameStore.viewMode === 'THERMAL'
+				? '#ff0000'
+				: gameStore.viewMode === 'DEBUG'
+					? '#00ff00'
+					: '#3b82f6'}
+			wireframe
+			transparent
+			opacity={0.3}
+		/>
 	</T.Mesh>
 	<T.Mesh>
 		<T.SphereGeometry args={[1.4, 32, 32]} />
-		<T.MeshBasicMaterial color="#000000" />
+		<T.MeshBasicMaterial color={gameStore.viewMode === 'THERMAL' ? '#4a0000' : '#000000'} />
 	</T.Mesh>
 </T.Group>
 
@@ -69,7 +117,16 @@
 					64
 				]}
 			/>
-			<T.MeshBasicMaterial color={obj.color} side={2} transparent opacity={0.1} />
+			<T.MeshBasicMaterial
+				color={gameStore.viewMode === 'THERMAL'
+					? '#ff8000'
+					: gameStore.viewMode === 'DEBUG'
+						? '#00ff00'
+						: obj.color}
+				side={2}
+				transparent
+				opacity={0.1}
+			/>
 		</T.Mesh>
 
 		<!-- Object -->

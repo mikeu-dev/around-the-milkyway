@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	let timeLeft = $state({
 		days: 4,
 		hours: 12,

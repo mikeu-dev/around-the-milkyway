@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { gameStore } from '$lib/store.svelte';
+</script>
+
 <div class="relative flex aspect-square w-full max-w-[800px] items-center justify-center">
 	<div class="absolute inset-0 radar-circle opacity-100"></div>
 	<div class="absolute inset-[15%] radar-circle opacity-60"></div>
@@ -21,6 +25,23 @@
 	<!-- Objects -->
 	<div
 		class="group absolute top-[20%] left-[30%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+		onclick={() =>
+			gameStore.select({
+				name: 'OBJ-442',
+				type: 'Asteroid-M',
+				velocity: '12.1 km/s',
+				diameter: '1.2km'
+			})}
+		onkeydown={(e) =>
+			e.key === 'Enter' &&
+			gameStore.select({
+				name: 'OBJ-442',
+				type: 'Asteroid-M',
+				velocity: '12.1 km/s',
+				diameter: '1.2km'
+			})}
+		role="button"
+		tabindex="0"
 	>
 		<div
 			class="size-2 rounded-full bg-warning shadow-[0_0_10px_#ffbf00] transition-shadow duration-300 group-hover:shadow-[0_0_20px_#ffbf00]"
@@ -32,6 +53,25 @@
 	</div>
 	<div
 		class="group absolute right-[25%] bottom-[35%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+		onclick={() =>
+			gameStore.select({
+				name: '2024-XB9',
+				type: 'PHO CLASS V',
+				velocity: '24.5 km/s',
+				diameter: '340m',
+				distance: '0.024 AU'
+			})}
+		onkeydown={(e) =>
+			e.key === 'Enter' &&
+			gameStore.select({
+				name: '2024-XB9',
+				type: 'PHO CLASS V',
+				velocity: '24.5 km/s',
+				diameter: '340m',
+				distance: '0.024 AU'
+			})}
+		role="button"
+		tabindex="0"
 	>
 		<div
 			class="size-3 pulsing-red rounded-full bg-danger shadow-[0_0_15px_#ef4444] transition-shadow duration-300 group-hover:shadow-[0_0_30px_#ef4444]"
@@ -43,6 +83,23 @@
 	</div>
 	<div
 		class="group absolute top-[60%] left-[15%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+		onclick={() =>
+			gameStore.select({
+				name: 'NEO-901',
+				type: 'Apollo Class',
+				velocity: '18.7 km/s',
+				diameter: '45m'
+			})}
+		onkeydown={(e) =>
+			e.key === 'Enter' &&
+			gameStore.select({
+				name: 'NEO-901',
+				type: 'Apollo Class',
+				velocity: '18.7 km/s',
+				diameter: '45m'
+			})}
+		role="button"
+		tabindex="0"
 	>
 		<div
 			class="size-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)] transition-shadow duration-300 group-hover:shadow-[0_0_16px_rgba(96,165,250,1)]"
@@ -54,6 +111,23 @@
 	</div>
 	<div
 		class="group absolute top-[10%] right-[40%] z-20 flex cursor-pointer flex-col items-center transition-transform hover:scale-125"
+		onclick={() =>
+			gameStore.select({
+				name: 'AST-112',
+				type: 'Unknown',
+				velocity: '8.4 km/s',
+				diameter: '120m'
+			})}
+		onkeydown={(e) =>
+			e.key === 'Enter' &&
+			gameStore.select({
+				name: 'AST-112',
+				type: 'Unknown',
+				velocity: '8.4 km/s',
+				diameter: '120m'
+			})}
+		role="button"
+		tabindex="0"
 	>
 		<div
 			class="size-2 rounded-full bg-white/60 transition-all group-hover:bg-white group-hover:shadow-[0_0_10px_white]"

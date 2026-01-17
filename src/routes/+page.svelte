@@ -5,6 +5,7 @@
 	import NearEarthObjects from '$lib/components/NearEarthObjects.svelte';
 	import RadarMap from '$lib/components/RadarMap.svelte';
 	import SystemStatus from '$lib/components/SystemStatus.svelte';
+	import DetailModal from '$lib/components/DetailModal.svelte';
 </script>
 
 <svelte:head>
@@ -13,6 +14,9 @@
 
 <div class="fixed inset-0 z-0 galaxy-bg opacity-40"></div>
 <div class="fixed inset-0 z-0 radar-grid"></div>
+
+<!-- Modal -->
+<DetailModal />
 
 <!-- Top Warning Bar -->
 <TopBar />

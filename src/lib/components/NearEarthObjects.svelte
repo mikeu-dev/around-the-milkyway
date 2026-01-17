@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { gameStore } from '$lib/store.svelte';
+</script>
+
 <aside
 	class="hidden h-full w-80 translate-x-0 flex-col border-l border-white/10 glass transition-all duration-500 ease-out lg:w-96 xl:flex"
 >
@@ -13,7 +17,26 @@
 	<div class="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
 		<!-- Item 1 -->
 		<div
-			class="animate-[slideIn_0.5s_ease-out_0s_both] rounded-xl border-l-4 border-danger bg-danger/5 p-4 glass"
+			class="animate-[slideIn_0.5s_ease-out_0s_both] cursor-pointer rounded-xl border-l-4 border-danger bg-danger/5 p-4 glass transition-colors hover:bg-white/5"
+			onclick={() =>
+				gameStore.select({
+					name: '2024-XB9',
+					type: 'PHO CLASS V',
+					velocity: '24.5 km/s',
+					diameter: '340m',
+					distance: '0.024 AU'
+				})}
+			onkeydown={(e) =>
+				e.key === 'Enter' &&
+				gameStore.select({
+					name: '2024-XB9',
+					type: 'PHO CLASS V',
+					velocity: '24.5 km/s',
+					diameter: '340m',
+					distance: '0.024 AU'
+				})}
+			role="button"
+			tabindex="0"
 		>
 			<div class="mb-2 flex items-start justify-between">
 				<div>
@@ -48,6 +71,23 @@
 		<!-- Item 2 -->
 		<div
 			class="animate-[slideIn_0.5s_ease-out_0.1s_both] cursor-pointer rounded-xl border-l-4 border-primary/40 p-4 glass transition-colors hover:bg-white/5"
+			onclick={() =>
+				gameStore.select({
+					name: 'OBJ-442',
+					type: 'Asteroid-M',
+					velocity: '12.1 km/s',
+					diameter: '1.2km'
+				})}
+			onkeydown={(e) =>
+				e.key === 'Enter' &&
+				gameStore.select({
+					name: 'OBJ-442',
+					type: 'Asteroid-M',
+					velocity: '12.1 km/s',
+					diameter: '1.2km'
+				})}
+			role="button"
+			tabindex="0"
 		>
 			<div class="mb-2 flex items-start justify-between">
 				<div>
@@ -73,6 +113,23 @@
 		<!-- Item 3 -->
 		<div
 			class="animate-[slideIn_0.5s_ease-out_0.2s_both] cursor-pointer rounded-xl border-l-4 border-primary/40 p-4 opacity-80 glass transition-colors hover:bg-white/5"
+			onclick={() =>
+				gameStore.select({
+					name: 'NEO-901',
+					type: 'Apollo Class',
+					velocity: '18.7 km/s',
+					diameter: '45m'
+				})}
+			onkeydown={(e) =>
+				e.key === 'Enter' &&
+				gameStore.select({
+					name: 'NEO-901',
+					type: 'Apollo Class',
+					velocity: '18.7 km/s',
+					diameter: '45m'
+				})}
+			role="button"
+			tabindex="0"
 		>
 			<div class="mb-2 flex items-start justify-between">
 				<div>

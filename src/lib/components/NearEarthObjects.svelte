@@ -1,4 +1,6 @@
-<aside class="flex h-full w-80 flex-col border-l border-white/10 glass lg:w-96">
+<aside
+	class="flex h-full w-80 translate-x-0 flex-col border-l border-white/10 glass transition-all duration-500 ease-out lg:w-96"
+>
 	<div class="border-b border-white/10 p-6">
 		<h3 class="flex items-center gap-2 text-lg font-bold">
 			<span class="material-symbols-outlined text-primary">list_alt</span>
@@ -9,7 +11,10 @@
 		</p>
 	</div>
 	<div class="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-		<div class="rounded-xl border-l-4 border-danger bg-danger/5 p-4 glass">
+		<!-- Item 1 -->
+		<div
+			class="animate-[slideIn_0.5s_ease-out_0s_both] rounded-xl border-l-4 border-danger bg-danger/5 p-4 glass"
+		>
 			<div class="mb-2 flex items-start justify-between">
 				<div>
 					<h4 class="text-sm font-bold tracking-tight text-danger">2024-XB9</h4>
@@ -39,8 +44,10 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- Item 2 -->
 		<div
-			class="cursor-pointer rounded-xl border-l-4 border-primary/40 p-4 glass transition-colors hover:bg-white/5"
+			class="animate-[slideIn_0.5s_ease-out_0.1s_both] cursor-pointer rounded-xl border-l-4 border-primary/40 p-4 glass transition-colors hover:bg-white/5"
 		>
 			<div class="mb-2 flex items-start justify-between">
 				<div>
@@ -62,8 +69,10 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- Item 3 -->
 		<div
-			class="cursor-pointer rounded-xl border-l-4 border-primary/40 p-4 opacity-80 glass transition-colors hover:bg-white/5"
+			class="animate-[slideIn_0.5s_ease-out_0.2s_both] cursor-pointer rounded-xl border-l-4 border-primary/40 p-4 opacity-80 glass transition-colors hover:bg-white/5"
 		>
 			<div class="mb-2 flex items-start justify-between">
 				<div>
@@ -94,7 +103,7 @@
 			>
 		</div>
 		<button
-			class="w-full cursor-pointer rounded-lg border border-primary/40 bg-primary/20 py-3 text-xs font-bold tracking-widest text-primary uppercase transition-all hover:bg-primary/30"
+			class="w-full cursor-pointer rounded-lg border border-primary/40 bg-primary/20 py-3 text-xs font-bold tracking-widest text-primary uppercase transition-all hover:bg-primary/30 hover:shadow-[0_0_15px_rgba(55,19,236,0.3)]"
 		>
 			Generate Report
 		</button>

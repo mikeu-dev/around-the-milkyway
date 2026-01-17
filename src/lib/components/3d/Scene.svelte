@@ -4,9 +4,17 @@
 	import { gameStore } from '$lib/store.svelte';
 
 	// Rotation state
-	let rotation = 0;
+	// Camera animation
+	let cameraZ = 50;
+
 	useFrame((_, delta) => {
 		rotation += delta * 0.1;
+
+		// Simple fly-in
+		if (cameraZ > 12) {
+			cameraZ -= delta * 20;
+			if (cameraZ < 12) cameraZ = 12;
+		}
 	});
 
 	const objects = [
@@ -15,9 +23,11 @@
 		{ id: 'NEO-901', type: 'Apollo Class', color: '#60a5fa', position: [-2, -4, -2], size: 0.15 },
 		{ id: 'AST-112', type: 'Unknown', color: '#ffffff', position: [4, 4, -1], size: 0.25 }
 	];
+
+	import { playHoverSound, playClickSound } from '$lib/utils/audio';
 </script>
 
-<T.PerspectiveCamera makeDefault position={[0, 8, 12]} fov={45}>
+<T.PerspectiveCamera makeDefault position={[0, 8, cameraZ]} fov={45}>
 	<OrbitControls
 		enableZoom={true}
 		enablePan={false}
@@ -66,14 +76,19 @@
 		<Float speed={2} rotationIntensity={1} floatIntensity={1}>
 			<T.Mesh
 				position={obj.position}
-				onclick={() =>
+				onclick={() => {
+					playClickSound();
 					gameStore.select({
 						name: obj.id,
 						type: obj.type,
 						velocity: 'Unknown',
 						diameter: 'Unknown'
-					})}
-				onpointerenter={() => (document.body.style.cursor = 'pointer')}
+					});
+				}}
+				onpointerenter={() => {
+					document.body.style.cursor = 'pointer';
+					playHoverSound();
+				}}
 				onpointerleave={() => (document.body.style.cursor = 'default')}
 			>
 				<T.IcosahedronGeometry args={[obj.size, 1]} />

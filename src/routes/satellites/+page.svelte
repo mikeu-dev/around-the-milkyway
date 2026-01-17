@@ -10,6 +10,7 @@
 		{ id: 'SAT-881', name: 'Landsat 9', type: 'Imaging', status: 'Calibrating', signal: 60 }
 	];
 
+	/** @param {number} strength */
 	function getSignalColor(strength) {
 		if (strength >= 90) return 'bg-green-400';
 		if (strength >= 70) return 'bg-blue-400';

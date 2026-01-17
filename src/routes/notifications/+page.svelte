@@ -30,6 +30,7 @@
 		}
 	];
 
+	/** @param {string} type */
 	function getIcon(type) {
 		switch (type) {
 			case 'critical':
@@ -43,6 +44,7 @@
 		}
 	}
 
+	/** @param {string} type */
 	function getColor(type) {
 		switch (type) {
 			case 'critical':

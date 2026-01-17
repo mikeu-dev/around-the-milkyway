@@ -6,6 +6,8 @@
 	import RadarMap from '$lib/components/RadarMap.svelte';
 	import SystemStatus from '$lib/components/SystemStatus.svelte';
 	import DetailModal from '$lib/components/DetailModal.svelte';
+	import TimeControls from '$lib/components/ui/TimeControls.svelte';
+	import Spectrogram from '$lib/components/ui/Spectrogram.svelte';
 </script>
 
 <svelte:head>
@@ -38,3 +40,7 @@
 
 <!-- Floating Status Bar -->
 <SystemStatus />
+<div class="fixed bottom-6 left-20 z-50">
+	<Spectrogram />
+</div>
+<TimeControls />

@@ -23,7 +23,7 @@
 </script>
 
 <div
-	class="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-8 rounded-full border border-white/10 px-8 py-3 glass"
+	class="fixed right-10 bottom-6 z-50 flex items-center gap-8 rounded-full border border-white/10 px-8 py-3 glass"
 >
 	<div class="flex flex-col items-center">
 		<span class="text-[9px] tracking-tighter text-white/40 uppercase">System Load</span>

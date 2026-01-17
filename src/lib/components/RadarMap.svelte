@@ -7,6 +7,62 @@
 	<div class="absolute inset-[15%] radar-circle opacity-60"></div>
 	<div class="absolute inset-[30%] radar-circle opacity-40"></div>
 	<div class="absolute inset-[45%] radar-circle opacity-20"></div>
+
+	<!-- SVG Orbits -->
+	<svg class="pointer-events-none absolute inset-0 size-full opacity-30">
+		<!-- Orbit for OBJ-442 (Top Left approx) -->
+		<ellipse
+			cx="50%"
+			cy="50%"
+			rx="35%"
+			ry="25%"
+			fill="none"
+			stroke="#ffbf00"
+			stroke-width="1.5"
+			stroke-dasharray="4 4"
+			transform="rotate(-30 400 400)"
+		/>
+
+		<!-- Orbit for 2024-XB9 (Bottom Right approx) -->
+		<ellipse
+			cx="50%"
+			cy="50%"
+			rx="40%"
+			ry="30%"
+			fill="none"
+			stroke="#ef4444"
+			stroke-width="1.5"
+			stroke-dasharray="2 8"
+			class="animate-[spin_60s_linear_infinite]"
+		/>
+
+		<!-- Orbit for NEO-901 (Bottom Left approx) -->
+		<ellipse
+			cx="50%"
+			cy="50%"
+			rx="28%"
+			ry="22%"
+			fill="none"
+			stroke="#60a5fa"
+			stroke-width="1.5"
+			stroke-dasharray="6 2"
+			transform="rotate(45 400 400)"
+		/>
+
+		<!-- Orbit for AST-112 (Top Right approx) -->
+		<ellipse
+			cx="50%"
+			cy="50%"
+			rx="45%"
+			ry="35%"
+			fill="none"
+			stroke="white"
+			stroke-width="0.5"
+			stroke-dasharray="2 10"
+			transform="rotate(-15 400 400)"
+		/>
+	</svg>
+
 	<div class="absolute h-full w-px bg-white/5"></div>
 	<div class="absolute h-px w-full bg-white/5"></div>
 

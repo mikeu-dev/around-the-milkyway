@@ -23,6 +23,9 @@
 				title={link.label}
 			>
 				<span class="material-symbols-outlined">{link.icon}</span>
+				{#if link.icon === 'notifications'}
+					<span class="absolute top-2 right-2 size-2 animate-pulse rounded-full bg-danger"></span>
+				{/if}
 			</a>
 		{/each}
 	</nav>

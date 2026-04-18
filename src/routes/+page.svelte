@@ -61,7 +61,7 @@
 
 <!-- View Mode Switcher -->
 <div class="fixed top-24 right-8 z-50 flex flex-col gap-2">
-	{#each modes as mode}
+	{#each modes as mode (mode)}
 		<button
 			class="group flex w-32 items-center justify-between rounded-lg border border-white/10 px-4 py-2 text-left font-mono text-xs glass transition-all hover:bg-white/10 {gameStore.viewMode ===
 			mode

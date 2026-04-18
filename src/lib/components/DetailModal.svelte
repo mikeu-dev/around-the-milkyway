@@ -8,14 +8,16 @@
 </script>
 
 {#if gameStore.selectedObject}
+	{@const selected = gameStore.selectedObject}
 	<div
-		class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+		class="fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
 		transition:fade={{ duration: 200 }}
 		onclick={close}
 		onkeydown={(e) => e.key === 'Escape' && close()}
 		role="button"
 		tabindex="0"
 	>
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<div
 			class="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/20 shadow-2xl glass"
 			transition:fly={{ y: 20, duration: 300 }}
@@ -27,13 +29,13 @@
 			<div class="flex items-start justify-between border-b border-white/10 bg-white/5 px-8 py-6">
 				<div>
 					<h2 class="mb-2 text-3xl font-bold tracking-tight text-white">
-						{gameStore.selectedObject.name}
+						{selected.name}
 					</h2>
 					<div class="flex items-center gap-3">
 						<span
 							class="rounded border border-primary/20 bg-primary/20 px-2 py-0.5 text-xs font-bold tracking-wider text-primary uppercase"
 						>
-							{gameStore.selectedObject.type}
+							{selected.type}
 						</span>
 						<span class="font-mono text-sm tracking-widest text-white/40 uppercase">
 							ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}
@@ -61,17 +63,17 @@
 						<div class="grid grid-cols-2 gap-4 font-mono text-sm">
 							<div>
 								<p class="text-[10px] text-white/30 uppercase">Velocity</p>
-								<p class="text-white">{gameStore.selectedObject.velocity}</p>
+								<p class="text-white">{selected.velocity}</p>
 							</div>
 							<div>
 								<p class="text-[10px] text-white/30 uppercase">Distance</p>
 								<p class="font-bold text-warning">
-									{gameStore.selectedObject.distance || 'Calculating...'}
+									{selected.distance || 'Calculating...'}
 								</p>
 							</div>
 							<div>
 								<p class="text-[10px] text-white/30 uppercase">Diameter</p>
-								<p class="text-white">{gameStore.selectedObject.diameter}</p>
+								<p class="text-white">{selected.diameter}</p>
 							</div>
 							<div>
 								<p class="text-[10px] text-white/30 uppercase">Mass</p>
@@ -108,9 +110,9 @@
 					class="group relative flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/40"
 				>
 					<div class="absolute inset-0 radar-grid opacity-50"></div>
-					<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+					<div class="absolute inset-0 bg-linear-to-t from-black/80 to-transparent"></div>
 					<div
-						class="relative z-10 size-32 rounded-full border border-white/20 bg-gradient-to-br from-gray-700 to-black shadow-[0_0_50px_rgba(255,255,255,0.1)] transition-transform duration-700 group-hover:scale-110"
+						class="relative z-10 size-32 rounded-full border border-white/20 bg-linear-to-br from-gray-700 to-black shadow-[0_0_50px_rgba(255,255,255,0.1)] transition-transform duration-700 group-hover:scale-110"
 					></div>
 					<div class="absolute right-4 bottom-4 left-4 z-20">
 						<div class="flex justify-between font-mono text-[10px] text-white/40">

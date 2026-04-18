@@ -1,5 +1,5 @@
 <script>
-	import { onMount, tick } from 'svelte';
+	import { tick } from 'svelte';
 	import { gameStore } from '$lib/store.svelte';
 	import { playClickSound } from '$lib/utils/audio';
 
@@ -113,7 +113,7 @@
 
 {#if isOpen}
 	<div
-		class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-20 backdrop-blur-sm"
+		class="fixed inset-0 z-100 flex items-center justify-center bg-black/80 p-20 backdrop-blur-sm"
 	>
 		<div
 			class="flex h-full w-full max-w-4xl flex-col rounded-lg border border-primary/50 font-mono text-sm shadow-[0_0_50px_rgba(59,130,246,0.2)] glass"
@@ -128,7 +128,7 @@
 
 			<!-- Output -->
 			<div bind:this={outputRef} class="flex-1 space-y-1 overflow-auto p-4 text-white/80">
-				{#each output as line}
+				{#each output as line, i (i)}
 					<div
 						class:text-primary={line.type === 'input'}
 						class:text-red-400={line.type === 'error'}
@@ -148,7 +148,6 @@
 					bind:this={inputRef}
 					bind:value={input}
 					type="text"
-					autofocus
 					class="flex-1 bg-transparent font-bold text-white outline-none"
 					placeholder="Enter command..."
 				/>

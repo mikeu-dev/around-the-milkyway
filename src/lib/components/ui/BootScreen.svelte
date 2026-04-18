@@ -39,7 +39,7 @@
 
 {#if visible}
 	<div
-		class="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-black font-mono text-primary"
+		class="fixed inset-0 z-999 flex flex-col items-center justify-center bg-black font-mono text-primary"
 		out:fade={{ duration: 1000 }}
 	>
 		<div class="w-96 space-y-4">
@@ -52,7 +52,7 @@
 			<div
 				class="h-32 space-y-1 overflow-hidden rounded border border-white/10 bg-white/5 p-4 text-xs text-white/60"
 			>
-				{#each lines as line}
+				{#each lines as line (line)}
 					<div>> {line}</div>
 				{/each}
 			</div>

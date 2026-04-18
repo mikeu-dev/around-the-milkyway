@@ -30,8 +30,8 @@
 	<div class="group relative flex-1">
 		<!-- Ruler marks -->
 		<div class="absolute -top-3 right-0 left-0 flex justify-between px-1">
-			{#each Array(11) as _, i}
-				<div class="h-2 w-px bg-white/20"></div>
+			{#each Array.from({ length: 11 }, (_, i) => i) as i (i)}
+				<div class="h-2 w-px bg-white/20" data-index={i}></div>
 			{/each}
 		</div>
 

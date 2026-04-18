@@ -3,7 +3,7 @@
 >
 	<!-- FUI Decoration: Scanning Line -->
 	<div
-		class="absolute top-0 left-0 h-[1px] w-full animate-[scan_3s_linear_infinite] bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+		class="absolute top-0 left-0 h-px w-full animate-[scan_3s_linear_infinite] bg-linear-to-r from-transparent via-primary/50 to-transparent"
 	></div>
 
 	<div class="flex items-center gap-4">
@@ -34,8 +34,8 @@
 	<div class="flex items-center gap-6">
 		<!-- FUI Decoration: Ticks -->
 		<div class="flex gap-1">
-			{#each Array(5) as _, i}
-				<div class="h-3 w-1 skew-x-12 bg-white/20"></div>
+			{#each Array.from({ length: 5 }, (_, i) => i) as i (i)}
+				<div class="h-3 w-1 skew-x-12 bg-white/20" data-index={i}></div>
 			{/each}
 		</div>
 

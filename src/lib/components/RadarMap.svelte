@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { gameStore } from '$lib/store.svelte';
 	import Vis3D from '$lib/components/Vis3D.svelte';
 </script>
 

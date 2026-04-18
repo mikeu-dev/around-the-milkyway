@@ -55,7 +55,7 @@
 						vector-effect="non-scaling-stroke"
 						class="drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]"
 					/>
-					{#each impactData as val, i}
+					{#each impactData as val, i (i)}
 						<circle
 							cx="{i * (100 / (impactData.length - 1))}%"
 							cy={150 - (val / maxVal) * 130}
@@ -91,7 +91,7 @@
 				NEO Composition Distribution
 			</h3>
 			<div class="space-y-6">
-				{#each composition as item}
+				{#each composition as item (item.label)}
 					<div>
 						<div class="mb-2 flex justify-between text-xs font-bold tracking-wider uppercase">
 							<span class="text-white/80">{item.label}</span>
@@ -114,12 +114,13 @@
 		</h3>
 		<div class="grid h-12 grid-cols-12 gap-1">
 			<!-- Simulated Heatmap items -->
-			{#each Array(12 * 4) as _, i}
+			{#each Array.from({ length: 48 }, (_, i) => i) as i (i)}
 				<div
 					class="bg-white/{Math.random() > 0.8
 						? '20'
 						: '5'} cursor-pointer rounded-sm transition-colors hover:bg-primary"
 					title="Risk Event"
+					data-index={i}
 				></div>
 			{/each}
 		</div>

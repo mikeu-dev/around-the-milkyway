@@ -73,7 +73,7 @@
 	</header>
 
 	<div class="flex flex-col gap-4">
-		{#each notifications as note}
+		{#each notifications as note (note.id)}
 			<div
 				class="rounded-xl border-l-4 p-6 glass {note.type === 'critical'
 					? 'border-danger bg-danger/5'

@@ -63,7 +63,7 @@
 		<span class="size-1.5 animate-pulse rounded-full bg-primary"></span>
 	</div>
 	<div bind:this={container} class="scrollbar-hide flex flex-1 flex-col gap-1 overflow-y-auto p-3">
-		{#each logs as log}
+		{#each logs as log (log.time)}
 			<div class="flex gap-2 opacity-80 transition-opacity hover:opacity-100">
 				<span class="text-white/30">{log.time}</span>
 				<span class="text-primary/80">>> {log.msg}</span>

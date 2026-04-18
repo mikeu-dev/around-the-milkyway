@@ -4,7 +4,7 @@
 
 @theme {
 	--font-display: 'Space Grotesk', sans-serif;
-	
+
 	--color-primary: #3713ec;
 	--color-warning: #ffbf00;
 	--color-danger: #ef4444;
@@ -36,9 +36,11 @@
 }
 
 @utility galaxy-bg {
-    background-image: radial-gradient(circle at center, rgba(55, 19, 236, 0.1) 0%, transparent 80%), url(https://lh3.googleusercontent.com/aida-public/AB6AXuD9OQu2MuCEJMmVio9e5ciJmQAd9nSd54DiHQcFTZf-qi-7r4e6_2SFsZTReRMqA0QTdZ39nbRS2i0gjlAPpbLO63zkzbwGhDs7vku0-S5cUSUULpE2VoVC5wl9qiE3H8viM1pNDIerpifJPhdE35stZ6APNOUEHKJ-_mVD-mSi6AmBhDtsOFXMjR744QSgTgnvnjRZAVKaZuHi6BTtox-pF61j5SSrpkyvCo1UNwsTPSoftd3bLelviIAqlwXhjUOqz9q940N1SkU);
-    background-size: cover;
-    background-position: center;
+	background-image:
+		radial-gradient(circle at center, rgba(55, 19, 236, 0.1) 0%, transparent 80%),
+		url(https://lh3.googleusercontent.com/aida-public/AB6AXuD9OQu2MuCEJMmVio9e5ciJmQAd9nSd54DiHQcFTZf-qi-7r4e6_2SFsZTReRMqA0QTdZ39nbRS2i0gjlAPpbLO63zkzbwGhDs7vku0-S5cUSUULpE2VoVC5wl9qiE3H8viM1pNDIerpifJPhdE35stZ6APNOUEHKJ-_mVD-mSi6AmBhDtsOFXMjR744QSgTgnvnjRZAVKaZuHi6BTtox-pF61j5SSrpkyvCo1UNwsTPSoftd3bLelviIAqlwXhjUOqz9q940N1SkU);
+	background-size: cover;
+	background-position: center;
 }
 
 @utility pulsing-red {
@@ -58,17 +60,17 @@
 }
 
 @keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 body {
-    font-family: var(--font-display);
-    background-color: var(--color-background-dark);
+	font-family: var(--font-display);
+	background-color: var(--color-background-dark);
 }

@@ -34,7 +34,7 @@
 	</header>
 
 	<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-		{#each satellites as sat, i}
+		{#each satellites as sat (sat.id)}
 			<div
 				class="group rounded-xl border border-white/10 p-6 glass transition-all duration-300 hover:-translate-y-1 hover:border-primary/50"
 			>

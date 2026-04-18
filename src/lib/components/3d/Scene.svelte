@@ -1,5 +1,5 @@
-<script>
-	import { T, useFrame } from '@threlte/core';
+<script lang="ts">
+	import { T, useTask } from '@threlte/core';
 	import { OrbitControls, Stars, Float } from '@threlte/extras';
 	import * as THREE from 'three';
 	import { gameStore } from '$lib/store.svelte';
@@ -12,7 +12,22 @@
 	let targetPosition = [0, 0, 0];
 	let isTracking = false;
 
-	useFrame((_, delta) => {
+	interface SpaceObject {
+		id: string;
+		type: string;
+		color: string;
+		position: [number, number, number];
+		size: number;
+	}
+
+	const objects: SpaceObject[] = [
+		{ id: 'OBJ-442', type: 'Asteroid-M', color: '#ffbf00', position: [-4, 2, 0], size: 0.2 },
+		{ id: '2024-XB9', type: 'PHO CLASS V', color: '#ef4444', position: [3, -3, 2], size: 0.3 },
+		{ id: 'NEO-901', type: 'Apollo Class', color: '#60a5fa', position: [-2, -4, -2], size: 0.15 },
+		{ id: 'AST-112', type: 'Unknown', color: '#ffffff', position: [4, 4, -1], size: 0.25 }
+	];
+
+	useTask((delta) => {
 		rotation += delta * 0.1;
 
 		// Simple fly-in
@@ -22,8 +37,9 @@
 		}
 
 		// Camera Tracking Lerp
-		if (gameStore.selectedObject) {
-			const obj = objects.find((o) => o.id === gameStore.selectedObject.name);
+		const selected = gameStore.selectedObject;
+		if (selected) {
+			const obj = objects.find((o) => o.id === selected.name);
 			if (obj) {
 				targetPosition[0] += (obj.position[0] - targetPosition[0]) * delta * 2;
 				targetPosition[1] += (obj.position[1] - targetPosition[1]) * delta * 2;
@@ -38,13 +54,6 @@
 			isTracking = false;
 		}
 	});
-
-	const objects = [
-		{ id: 'OBJ-442', type: 'Asteroid-M', color: '#ffbf00', position: [-4, 2, 0], size: 0.2 },
-		{ id: '2024-XB9', type: 'PHO CLASS V', color: '#ef4444', position: [3, -3, 2], size: 0.3 },
-		{ id: 'NEO-901', type: 'Apollo Class', color: '#60a5fa', position: [-2, -4, -2], size: 0.15 },
-		{ id: 'AST-112', type: 'Unknown', color: '#ffffff', position: [4, 4, -1], size: 0.25 }
-	];
 
 	import { playHoverSound, playClickSound } from '$lib/utils/audio';
 </script>
@@ -143,7 +152,7 @@
 </T.Group>
 
 <!-- Orbits & Objects -->
-{#each objects as obj}
+{#each objects as obj (obj.id)}
 	<T.Group rotation.y={rotation * 0.5}>
 		<!-- Orbit Line (Torus) - Simplified as Ring for now or just visual placement -->
 		<T.Mesh rotation.x={Math.PI / 2}>
